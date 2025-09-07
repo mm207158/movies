@@ -1,36 +1,34 @@
 import { Component, OnInit } from "@angular/core";
-import { RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
 
-import { Products } from "../../services/products";
-import { ProductsI } from "../../interfaces/products-i";
+import { IMovies } from "../../interfaces/imovies";
+import { Smovies } from "../../services/smovies";
+import { RouterLink } from "@angular/router";
+
 
 @Component({
   selector: "app-about",
-  imports: [],
+  imports: [RouterLink],
 
   templateUrl: "./about.html",
   styleUrl: "./about.css",
 })
 export class About implements OnInit {
-  productList: ProductsI[] = [];
-  constructor(private readonly products: Products) {}
-  ngOnInit(): void {
-   this.getProductsData()
-  }
-  getProductsData(): void {
-this.products.getProducts().subscribe({
-  next:(res)=>{
-    this.productList=res
-    console.log(this.productList);
-    console.log(res);
-    
-    
-    
-  },
-  error(err) {
-    console.log(err);
-    
-  },
-})
-  }
+
+  constructor(private readonly movie: Smovies) {}
+    moviesList: IMovies[] = [];
+  
+    ngOnInit(): void {
+      this.getMoviesData();
+    }
+    getMoviesData(): void {
+      this.movie.getMovies().subscribe({
+        next: (res) => {
+          console.log(res.results);
+          this.moviesList=res.results
+        },
+        error(err) {
+          console.log(err);
+        },
+      });
+    }
 }
