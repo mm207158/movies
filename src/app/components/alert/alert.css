@@ -1,0 +1,35 @@
+.alert {
+  
+    align-items: center;
+    background-color: #e6f0ff; /* خلفية فاتحة */
+    border: 1px solid #99c2ff; /* بوردر */
+    border-radius: 6px;
+    padding: 10px 15px;
+    max-width: 400px;
+    font-family: Arial, sans-serif;
+    position: relative;
+}
+
+.alert-icon {
+    font-size: 20px;
+    margin-right: 10px;
+    color: #3366cc;
+}
+
+.alert-message {
+    flex: 1;
+    font-size: 14px;
+    color: #333;
+}
+
+.alert-close {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #666;
+    cursor: pointer;
+}
+
+.alert-close:hover {
+    color: red;
+}

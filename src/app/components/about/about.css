@@ -1,0 +1,10 @@
+.custom-table {
+  border: 2px solid #ffffff;   /* البوردر حوالين الجدول */
+  border-radius: 8px;          /* لو عايزة زوايا مدورة */
+  overflow: hidden;            /* يخلي البوردر ماسك الجدول كويس */
+}
+
+.custom-table th,
+.custom-table td {
+  border: none !important;     /* شيل البوردر الداخلي */
+}
